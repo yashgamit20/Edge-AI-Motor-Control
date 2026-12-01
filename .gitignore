@@ -1,0 +1,54 @@
+# Build outputs
+build/
+**/build/
+**/.pio/
+*.o
+*.a
+*.out
+*.exe
+*.bin
+*.elf
+*.map
+flasher_args.json
+sdkconfig.old
+
+# CMake / IDE / Language Server caches
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+.clangd/
+.ccls-cache/
+compile_commands.json
+.vscode/.browse.c_cpp.db*
+.vscode/ipch
+
+# Python environments & test caches
+.venv/
+**/.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+**/.pytest_cache/
+*.egg-info/
+dist/
+
+# ESP-IDF managed components & tools
+managed_components/
+**/managed_components/
+.espressif/
+
+# OS / Editor temp files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
