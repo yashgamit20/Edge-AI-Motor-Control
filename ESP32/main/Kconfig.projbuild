@@ -1,0 +1,31 @@
+menu "EdgeAI Predictive Maintenance Configuration"
+
+    config EDGEAI_MQTT_ENABLE
+        bool "Enable optional Wi-Fi + MQTT remote telemetry"
+        default n
+        help
+            Local motor protection runs over UART independently of Wi-Fi/MQTT.
+            Enable this only when providing Wi-Fi and MQTT broker settings below
+            or via ESP32 NVS.
+
+    config EDGEAI_WIFI_SSID
+        string "Wi-Fi SSID (leave blank to configure via NVS)"
+        default ""
+        depends on EDGEAI_MQTT_ENABLE
+
+    config EDGEAI_WIFI_PASSWORD
+        string "Wi-Fi Password (leave blank to configure via NVS)"
+        default ""
+        depends on EDGEAI_MQTT_ENABLE
+
+    config EDGEAI_MQTT_BROKER_URI
+        string "MQTT Broker URI (e.g. mqtt://192.168.1.10:1883)"
+        default ""
+        depends on EDGEAI_MQTT_ENABLE
+
+    config EDGEAI_MQTT_TOPIC
+        string "MQTT Telemetry Topic"
+        default "edgeai/motor01/telemetry"
+        depends on EDGEAI_MQTT_ENABLE
+
+endmenu

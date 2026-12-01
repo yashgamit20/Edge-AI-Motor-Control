@@ -6,14 +6,17 @@
 class TemperatureSensor
 {
 public:
-    TemperatureSensor(uint8_t pin);
+    explicit TemperatureSensor(uint8_t pin);
     void begin();
     void update();
+
     float celsius() const { return _celsius; }
+    bool  isValid() const { return _valid; }
 
 private:
     uint8_t       _pin;
     float         _celsius;
+    bool          _valid;
     unsigned long _lastSampleTime;
 
     static const uint8_t  ADC_SAMPLES        = 32;
@@ -24,9 +27,9 @@ private:
     float _emaFiltered;
     bool  _firstReading;
 
-    float _readRawCelsius();
+    bool  _readRawCelsius(float *out_c);
     float _applySlewLimit(float newValue);
     float _applyEma(float newValue);
 };
 
-#endif
+#endif /* TEMPERATURE_SENSOR_H */

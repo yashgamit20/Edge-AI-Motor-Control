@@ -1,0 +1,422 @@
+{
+  "features": [
+    "dt_dev",
+    "dt_dt",
+    "vib",
+    "dvib_dt",
+    "dt_std10",
+    "vib_mean10",
+    "vib_std10",
+    "vib_max10",
+    "dvib_abs_mean10"
+  ],
+  "window_size": 10,
+  "baseline_samples": 15,
+  "sessions": {
+    "fault_cold (label=1)": 54,
+    "fault_heat (label=1)": 221,
+    "fault_stall (label=1)": 972,
+    "fault_vibration (label=1)": 156,
+    "normal_session_1 (label=0)": 1322,
+    "normal_session_2 (label=0)": 1144
+  },
+  "benchmark": {
+    "OneClassSVM_legacy_g0.001": {
+      "temporal_block": {
+        "accuracy": 0.7208,
+        "precision": 0.6503,
+        "recall": 0.5012,
+        "f1": 0.5661,
+        "confusion_matrix": [
+          [
+            627,
+            114
+          ],
+          [
+            211,
+            212
+          ]
+        ],
+        "python_batch_ms": 0.923
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.8929,
+        "precision": 0.971,
+        "recall": 0.319,
+        "f1": 0.4803,
+        "confusion_matrix": [
+          [
+            1142,
+            2
+          ],
+          [
+            143,
+            67
+          ]
+        ],
+        "python_batch_ms": 0.714
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.571,
+        "precision": 0.5364,
+        "recall": 0.7041,
+        "f1": 0.6089,
+        "confusion_matrix": [
+          [
+            596,
+            726
+          ],
+          [
+            353,
+            840
+          ]
+        ],
+        "python_batch_ms": 0.659
+      },
+      "mean_cross_session_f1": 0.5446
+    },
+    "OneClassSVM_tuned_g0.05": {
+      "temporal_block": {
+        "accuracy": 0.6933,
+        "precision": 0.6138,
+        "recall": 0.4208,
+        "f1": 0.4993,
+        "confusion_matrix": [
+          [
+            629,
+            112
+          ],
+          [
+            245,
+            178
+          ]
+        ],
+        "python_batch_ms": 0.832
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.8892,
+        "precision": 0.9054,
+        "recall": 0.319,
+        "f1": 0.4718,
+        "confusion_matrix": [
+          [
+            1137,
+            7
+          ],
+          [
+            143,
+            67
+          ]
+        ],
+        "python_batch_ms": 0.692
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.505,
+        "precision": 0.488,
+        "recall": 0.8843,
+        "f1": 0.6289,
+        "confusion_matrix": [
+          [
+            215,
+            1107
+          ],
+          [
+            138,
+            1055
+          ]
+        ],
+        "python_batch_ms": 0.58
+      },
+      "mean_cross_session_f1": 0.5504
+    },
+    "IsolationForest_50": {
+      "temporal_block": {
+        "accuracy": 0.6959,
+        "precision": 0.6162,
+        "recall": 0.4326,
+        "f1": 0.5083,
+        "confusion_matrix": [
+          [
+            627,
+            114
+          ],
+          [
+            240,
+            183
+          ]
+        ],
+        "python_batch_ms": 2.211
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.9099,
+        "precision": 0.9231,
+        "recall": 0.4571,
+        "f1": 0.6115,
+        "confusion_matrix": [
+          [
+            1136,
+            8
+          ],
+          [
+            114,
+            96
+          ]
+        ],
+        "python_batch_ms": 2.156
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.5034,
+        "precision": 0.4863,
+        "recall": 0.8357,
+        "f1": 0.6149,
+        "confusion_matrix": [
+          [
+            269,
+            1053
+          ],
+          [
+            196,
+            997
+          ]
+        ],
+        "python_batch_ms": 1.978
+      },
+      "mean_cross_session_f1": 0.6132
+    },
+    "LogisticRegression": {
+      "temporal_block": {
+        "accuracy": 0.8746,
+        "precision": 0.8946,
+        "recall": 0.7423,
+        "f1": 0.8114,
+        "confusion_matrix": [
+          [
+            704,
+            37
+          ],
+          [
+            109,
+            314
+          ]
+        ],
+        "python_batch_ms": 0.062
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.836,
+        "precision": 0.3125,
+        "recall": 0.0476,
+        "f1": 0.0826,
+        "confusion_matrix": [
+          [
+            1122,
+            22
+          ],
+          [
+            200,
+            10
+          ]
+        ],
+        "python_batch_ms": 0.06
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.5336,
+        "precision": 0.5043,
+        "recall": 0.9899,
+        "f1": 0.6682,
+        "confusion_matrix": [
+          [
+            161,
+            1161
+          ],
+          [
+            12,
+            1181
+          ]
+        ],
+        "python_batch_ms": 0.06
+      },
+      "mean_cross_session_f1": 0.3754
+    },
+    "DecisionTree_d4": {
+      "temporal_block": {
+        "accuracy": 0.9648,
+        "precision": 0.9302,
+        "recall": 0.9764,
+        "f1": 0.9527,
+        "confusion_matrix": [
+          [
+            710,
+            31
+          ],
+          [
+            10,
+            413
+          ]
+        ],
+        "python_batch_ms": 0.086
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.4343,
+        "precision": 0.1601,
+        "recall": 0.6238,
+        "f1": 0.2549,
+        "confusion_matrix": [
+          [
+            457,
+            687
+          ],
+          [
+            79,
+            131
+          ]
+        ],
+        "python_batch_ms": 0.056
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.371,
+        "precision": 0.3718,
+        "recall": 0.4728,
+        "f1": 0.4162,
+        "confusion_matrix": [
+          [
+            369,
+            953
+          ],
+          [
+            629,
+            564
+          ]
+        ],
+        "python_batch_ms": 0.06
+      },
+      "mean_cross_session_f1": 0.3356
+    },
+    "RandomForest_12_d4": {
+      "temporal_block": {
+        "accuracy": 0.8643,
+        "precision": 0.8089,
+        "recall": 0.8203,
+        "f1": 0.8146,
+        "confusion_matrix": [
+          [
+            659,
+            82
+          ],
+          [
+            76,
+            347
+          ]
+        ],
+        "python_batch_ms": 0.578
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.7947,
+        "precision": 0.3759,
+        "recall": 0.4905,
+        "f1": 0.4256,
+        "confusion_matrix": [
+          [
+            973,
+            171
+          ],
+          [
+            107,
+            103
+          ]
+        ],
+        "python_batch_ms": 0.549
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.3813,
+        "precision": 0.3944,
+        "recall": 0.5683,
+        "f1": 0.4657,
+        "confusion_matrix": [
+          [
+            281,
+            1041
+          ],
+          [
+            515,
+            678
+          ]
+        ],
+        "python_batch_ms": 0.556
+      },
+      "mean_cross_session_f1": 0.4456
+    },
+    "MLP_16_8": {
+      "temporal_block": {
+        "accuracy": 0.8411,
+        "precision": 0.7833,
+        "recall": 0.7778,
+        "f1": 0.7805,
+        "confusion_matrix": [
+          [
+            650,
+            91
+          ],
+          [
+            94,
+            329
+          ]
+        ],
+        "python_batch_ms": 0.113
+      },
+      "cross_session_fold1": {
+        "accuracy": 0.9069,
+        "precision": 0.736,
+        "recall": 0.6238,
+        "f1": 0.6753,
+        "confusion_matrix": [
+          [
+            1097,
+            47
+          ],
+          [
+            79,
+            131
+          ]
+        ],
+        "python_batch_ms": 0.121
+      },
+      "cross_session_fold2": {
+        "accuracy": 0.5089,
+        "precision": 0.4881,
+        "recall": 0.7217,
+        "f1": 0.5823,
+        "confusion_matrix": [
+          [
+            419,
+            903
+          ],
+          [
+            332,
+            861
+          ]
+        ],
+        "python_batch_ms": 0.118
+      },
+      "mean_cross_session_f1": 0.6288
+    }
+  },
+  "deployed_model": {
+    "n_total": 3869,
+    "n_train": 2645,
+    "n_test": 1164,
+    "param_count": 305,
+    "flash_bytes_est": 1220,
+    "test_accuracy": 0.8411,
+    "test_confusion_matrix": [
+      [
+        650,
+        91
+      ],
+      [
+        94,
+        329
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n      Normal     0.8737    0.8772    0.8754       741\n     Anomaly     0.7833    0.7778    0.7805       423\n\n    accuracy                         0.8411      1164\n   macro avg     0.8285    0.8275    0.8280      1164\nweighted avg     0.8408    0.8411    0.8409      1164\n"
+  }
+}

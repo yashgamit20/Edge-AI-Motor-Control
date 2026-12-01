@@ -1,0 +1,89 @@
+name: EdgeAI Predictive Maintenance CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  host-tests-and-ml:
+    name: Host C Unit Tests, Replay & ML Parity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run ML training and deterministic C export
+        run: python ml/train_and_export.py
+
+      - name: Compile and run strict C99 unit tests & replay check
+        run: |
+          mkdir -p build
+          gcc -std=c99 -O2 -Wall -Wextra -Werror -pedantic \
+            -I shared/edgeai_protocol/include -I ESP32/main \
+            tests/c_tests/test_edgeai.c \
+            shared/edgeai_protocol/src/edgeai_protocol.c \
+            shared/edgeai_protocol/src/edgeai_safety.c \
+            ESP32/main/features.c -lm -o build/test_edgeai
+          ./build/test_edgeai
+
+      - name: Run Python pytest suite (including Python-vs-C equivalence & log replay)
+        run: pytest -v tests/python/
+
+  static-analysis:
+    name: Static Analysis (cppcheck & syntax)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install cppcheck
+        run: sudo apt-get update && sudo apt-get install -y cppcheck
+
+      - name: Run cppcheck on shared and firmware C/C++ sources
+        run: |
+          cppcheck --enable=warning,performance,portability --error-exitcode=1 \
+            -I shared/edgeai_protocol/include \
+            -I ESP32/main \
+            shared/edgeai_protocol/src/ \
+            ESP32/main/features.c \
+            tests/c_tests/
+
+  build-arduino-uno:
+    name: Build Arduino UNO Firmware (PlatformIO)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build UNO firmware
+        run: pio run -d "UNO SIDE"
+
+  build-esp32:
+    name: Build ESP32 Firmware (ESP-IDF)
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v5.3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build ESP32 project
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -C ESP32 build

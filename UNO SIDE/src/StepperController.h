@@ -11,28 +11,33 @@ public:
     void update();
 
     bool isRunning() const { return _running; }
-    void setRunning(bool state) { _running = state; }
-    void start() { _running = true; }
-    void stop() { _running = false; _applyCoilState(0); }
+    void setRunning(bool state);
+    void start();
+    void stop();
+    void deenergize();
 
-    long position() const { return _position; }
-    void resetPosition() { _position = 0; }
+    long position() const;
+    void resetPosition();
 
     unsigned long stepInterval() const { return _stepInterval; }
-    void setStepInterval(unsigned long us) { _stepInterval = us; }
+    void setStepInterval(unsigned long us);
+
+    /* Called by Timer1 ISR when USE_TIMER1_STEPPER == 1 */
+    void onTimerIsr();
 
 private:
     uint8_t _pin[4];
     static const uint8_t STEP_COUNT = 8;
     static const uint8_t _sequence[STEP_COUNT][4];
 
-    uint8_t       _stepIndex;
-    bool          _running;
-    long          _position;
-    unsigned long _stepInterval;
-    unsigned long _lastStepTime;
+    volatile uint8_t _stepIndex;
+    volatile bool    _running;
+    volatile long    _position;
+    unsigned long    _stepInterval;
+    unsigned long    _lastStepTime;
 
     void _applyCoilState(uint8_t index);
+    void _configureTimer1(unsigned long us);
 };
 
-#endif
+#endif /* STEPPER_CONTROLLER_H */

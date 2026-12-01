@@ -1,2 +1,20 @@
-idf_component_register(SRCS "main.cpp" "telemetry.c" "features.c"
-                       INCLUDE_DIRS ".")
+idf_component_register(
+    SRCS
+        "main.cpp"
+        "features.c"
+        "config_store.c"
+        "iot_monitor.c"
+        "../../shared/edgeai_protocol/src/edgeai_protocol.c"
+    INCLUDE_DIRS
+        "."
+        "../../shared/edgeai_protocol/include"
+    REQUIRES
+        esp_driver_uart
+        esp_timer
+        nvs_flash
+        esp_wifi
+        esp_netif
+        esp_event
+        esp_system
+        lwip
+)

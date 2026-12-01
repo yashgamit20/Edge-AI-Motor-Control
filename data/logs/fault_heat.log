@@ -1,0 +1,428 @@
+# Log started 2026-09-30T18:53:03.524584
+# Port: COM8 @ 115200
+# ----------
+
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+RMAL
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+I (27) boot: ESP-IDF v6.0.2 2nd stage bootloader
+I (27) boot: compile time Sep 29 2026 20:04:12
+I (27) boot: Multicore bootloader
+I (29) boot: chip revision: v3.1
+I (32) boot.esp32: SPI Speed      : 40MHz
+I (35) boot.esp32: SPI Mode       : DIO
+I (39) boot.esp32: SPI Flash Size : 2MB
+I (42) boot: Enabling RNG early entropy source...
+I (47) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (56) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (69) boot:  2 factory          factory app      00 00 00010000 00100000
+I (75) boot: End of partition table
+I (79) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=09c40h ( 40000) map
+I (100) esp_image: segment 1: paddr=00019c68 vaddr=3ffb0000 size=02a68h ( 10856) load
+I (105) esp_image: segment 2: paddr=0001c6d8 vaddr=40080000 size=03940h ( 14656) load
+I (111) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=10acch ( 68300) map
+I (136) esp_image: segment 4: paddr=00030af4 vaddr=40083940 size=082e4h ( 33508) load
+I (150) esp_image: segment 5: paddr=00038de0 vaddr=50000000 size=00028h (    40) load
+I (157) boot: Loaded app from partition at offset 0x10000
+I (157) boot: Disabling RNG early entropy source...
+I (168) cpu_start: Multicore app
+I (177) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+I (177) cpu_start: Pro cpu start user code
+I (177) cpu_start: cpu freq: 160000000 Hz
+I (179) app_init: Application information:
+I (182) app_init: Project name:     ESP32
+I (186) app_init: App version:      1
+I (190) app_init: Compile time:     Sep 29 2026 20:04:27
+I (195) app_init: ELF file SHA256:  d9e2f798c...
+I (199) app_init: ESP-IDF:          v6.0.2
+I (203) efuse_init: Min chip rev:     v0.0
+I (207) efuse_init: Max chip rev:     v3.99 
+I (211) efuse_init: Chip rev:         v3.1
+I (215) heap_init: Initializing. RAM available for dynamic allocation:
+I (221) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+I (226) heap_init: At 3FFB34F0 len 0002CB10 (178 KiB): DRAM
+I (231) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+I (236) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+I (242) heap_init: At 4008BC24 len 000143DC (80 KiB): IRAM
+W (248) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig
+I (260) spi_flash: detected chip: generic
+I (264) spi_flash: flash io: dio
+W (267) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.
+I (280) main_task: Started on CPU0
+I (280) main_task: Calling app_main()
+I (280) AI: Edge AI Engine Ready (UART2 @ 115200)
+I (1160) AI: T=22.7 Ta=24.4 dT=-1.7 dTdt=0.00 Vib=0 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (2170) AI: T=22.7 Ta=24.4 dT=-1.7 dTdt=0.01 Vib=2 dVib=0.6 M=RUN score=0.00 → NORMAL
+I (3160) AI: T=22.7 Ta=24.4 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (4170) AI: T=22.7 Ta=24.5 dT=-1.8 dTdt=0.01 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (5170) AI: T=22.7 Ta=24.5 dT=-1.8 dTdt=0.01 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (6170) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.02 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (7170) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.02 Vib=1 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (8170) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.02 Vib=3 dVib=0.6 M=RUN score=0.00 → NORMAL
+I (9170) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (10180) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (11180) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.01 Vib=2 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (12180) AI: T=22.8 Ta=24.5 dT=-1.7 dTdt=0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (13180) AI: T=22.9 Ta=24.5 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (14180) AI: T=22.8 Ta=24.6 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (15180) AI: T=22.9 Ta=24.6 dT=-1.8 dTdt=0.01 Vib=2 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (16180) AI: T=22.8 Ta=24.6 dT=-1.8 dTdt=0.00 Vib=3 dVib=0.6 M=RUN score=0.00 → NORMAL
+I (17180) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (18180) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (19180) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=1 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (20190) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (21190) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (22190) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (23190) AI: T=22.9 Ta=24.6 dT=-1.7 dTdt=0.00 Vib=4 dVib=1.1 M=RUN score=0.00 → NORMAL
+I (24190) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.01 Vib=3 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (25190) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.6 M=RUN score=0.00 → NORMAL
+I (26190) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (27190) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (28200) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.01 Vib=3 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (29200) AI: T=23.0 Ta=24.7 dT=-1.8 dTdt=0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (30200) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=4 dVib=0.7 M=RUN score=0.00 → NORMAL
+I (31200) AI: T=22.9 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=3 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (32200) AI: T=23.0 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=2 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (33200) AI: T=23.0 Ta=24.7 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.7 M=RUN score=0.00 → NORMAL
+I (34200) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=-0.00 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (35200) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=-0.00 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (36200) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=-0.00 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (37200) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=-0.00 Vib=2 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (38210) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=-0.00 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (39200) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (40210) AI: T=22.9 Ta=24.8 dT=-1.9 dTdt=0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (41210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (42210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.01 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (43210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.00 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (44210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.00 Vib=2 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (45210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.00 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (46210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (47210) AI: T=23.0 Ta=24.8 dT=-1.8 dTdt=0.01 Vib=8 dVib=2.1 M=RUN score=0.01 → NORMAL
+I (48210) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=3 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (49220) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.00 Vib=2 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (50220) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.00 Vib=1 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (51220) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.00 Vib=2 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (52220) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.01 Vib=0 dVib=-0.6 M=RUN score=0.00 → NORMAL
+I (53220) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (54220) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.00 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (55220) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.00 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (56220) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.00 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (57220) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.01 Vib=2 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (58230) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.01 Vib=4 dVib=0.8 M=RUN score=0.00 → NORMAL
+I (59230) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.00 Vib=2 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (60230) AI: T=22.9 Ta=24.9 dT=-2.0 dTdt=-0.00 Vib=5 dVib=0.9 M=RUN score=0.00 → NORMAL
+I (61230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=2 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (62230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=0 dVib=-0.8 M=RUN score=0.00 → NORMAL
+I (63230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=1 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (64230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=0 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (65230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=4 dVib=0.9 M=RUN score=0.00 → NORMAL
+I (66230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=1 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (67230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=0 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (68240) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (69230) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (70240) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (71240) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.02 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (72240) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (73240) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (74240) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (75240) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (76250) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=1 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (77250) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.01 Vib=1 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (78250) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.02 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (79250) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (80250) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.02 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (81250) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.02 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (82250) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.02 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (83250) AI: T=23.2 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=1 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (84260) AI: T=23.2 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (85250) AI: T=23.2 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=4 dVib=1.1 M=RUN score=0.00 → NORMAL
+I (86260) AI: T=23.3 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (87260) AI: T=23.3 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (88260) AI: T=23.3 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (89260) AI: T=23.3 Ta=24.9 dT=-1.6 dTdt=0.02 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (90260) AI: T=23.3 Ta=24.9 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (91260) AI: T=23.4 Ta=24.9 dT=-1.5 dTdt=0.02 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (92260) AI: T=23.3 Ta=25.0 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (93270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (94270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=5 dVib=1.4 M=RUN score=0.01 → NORMAL
+I (95270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=2 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (96270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.02 Vib=0 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (97270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (98270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (99270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (100270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=1 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (101270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (102270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (103270) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (104280) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=3 dVib=0.6 M=RUN score=0.00 → NORMAL
+I (105280) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (106280) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (107280) AI: T=23.4 Ta=25.0 dT=-1.6 dTdt=0.01 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (108280) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (109280) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (110280) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=0.01 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (111280) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.04 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (112290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.04 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (113290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.03 Vib=3 dVib=0.7 M=RUN score=0.01 → NORMAL
+I (114290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.03 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (115290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.02 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (116290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.02 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (117290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (118290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (119290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (120290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.00 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (121290) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (122300) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.00 Vib=2 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (123300) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.01 Vib=4 dVib=0.9 M=RUN score=0.00 → NORMAL
+I (124300) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.01 Vib=2 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (125300) AI: T=23.6 Ta=25.1 dT=-1.5 dTdt=-0.01 Vib=0 dVib=-0.6 M=RUN score=0.00 → NORMAL
+I (126300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (127300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.02 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (128300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (129300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.02 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (130300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (131300) AI: T=23.5 Ta=25.1 dT=-1.6 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (132310) AI: T=23.5 Ta=25.2 dT=-1.7 dTdt=-0.01 Vib=4 dVib=1.1 M=RUN score=0.00 → NORMAL
+I (133300) AI: T=23.5 Ta=25.2 dT=-1.7 dTdt=-0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (134310) AI: T=23.5 Ta=25.2 dT=-1.7 dTdt=-0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (135310) AI: T=23.5 Ta=25.2 dT=-1.7 dTdt=-0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (136310) AI: T=23.5 Ta=25.2 dT=-1.8 dTdt=-0.01 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (137310) AI: T=23.5 Ta=25.2 dT=-1.8 dTdt=-0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (138310) AI: T=23.4 Ta=25.2 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (139310) AI: T=23.4 Ta=25.2 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (140310) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=-0.02 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (141310) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (142310) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=-0.01 Vib=1 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (143320) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (144320) AI: T=23.4 Ta=25.1 dT=-1.7 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (145320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (146320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=1 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (147320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (148320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (149320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (150320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (151320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=1 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (152320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (153320) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (154330) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.00 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (155330) AI: T=23.3 Ta=25.1 dT=-1.8 dTdt=-0.01 Vib=2 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (156330) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (157330) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.02 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (158330) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (159330) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.01 Vib=1 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (160340) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.01 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (161340) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.00 Vib=2 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (162340) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=-0.00 Vib=1 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (163340) AI: T=23.2 Ta=25.1 dT=-1.9 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (164340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (165340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (166340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.01 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (167340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (168340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=2 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (169340) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.00 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (170350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=1 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (171350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=2 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (172350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (173350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.01 Vib=3 dVib=0.7 M=RUN score=0.00 → NORMAL
+I (174350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.01 Vib=2 dVib=0.2 M=RUN score=0.00 → NORMAL
+I (175350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.01 Vib=5 dVib=1.0 M=RUN score=0.00 → NORMAL
+I (176350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.01 Vib=3 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (177350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.01 Vib=7 dVib=1.3 M=RUN score=0.00 → NORMAL
+I (178360) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.00 Vib=5 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (179350) AI: T=23.2 Ta=25.0 dT=-1.8 dTdt=-0.00 Vib=3 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (180360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=0 dVib=-1.2 M=RUN score=0.00 → NORMAL
+I (181360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.00 Vib=3 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (182360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.01 Vib=2 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (183360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.01 Vib=4 dVib=0.4 M=RUN score=0.00 → NORMAL
+I (184360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.00 Vib=4 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (185360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=3 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (186360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=1 dVib=-0.7 M=RUN score=0.00 → NORMAL
+I (187360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.01 Vib=0 dVib=-0.8 M=RUN score=0.00 → NORMAL
+I (188360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=0 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (189360) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.00 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (190370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=4 dVib=0.9 M=RUN score=0.00 → NORMAL
+I (191370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=0.00 Vib=2 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (192370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=1 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (193370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=0 dVib=-0.5 M=RUN score=0.00 → NORMAL
+I (194370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.00 Vib=1 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (195370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.01 Vib=2 dVib=0.3 M=RUN score=0.00 → NORMAL
+I (196370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (197370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.01 Vib=3 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (198370) AI: T=23.2 Ta=24.9 dT=-1.7 dTdt=-0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (199370) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (200380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (201380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=3 dVib=0.5 M=RUN score=0.00 → NORMAL
+I (202380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (203380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (204380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=1 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (205380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (206380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=4 dVib=0.9 M=RUN score=0.00 → NORMAL
+I (207380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.00 Vib=2 dVib=0.1 M=RUN score=0.00 → NORMAL
+I (208380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.00 Vib=2 dVib=0.0 M=RUN score=0.00 → NORMAL
+I (209380) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.00 Vib=1 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (210390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.00 Vib=1 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (211390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (212390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.3 M=RUN score=0.00 → NORMAL
+I (213390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.2 M=RUN score=0.00 → NORMAL
+I (214390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (215390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (216390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=0.00 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (217390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.00 Vib=0 dVib=-0.1 M=RUN score=0.00 → NORMAL
+I (218390) AI: T=23.1 Ta=24.9 dT=-1.8 dTdt=-0.01 Vib=0 dVib=-0.0 M=RUN score=0.00 → NORMAL
+I (219390) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.01 Vib=11 dVib=3.3 M=RUN score=0.01 → NORMAL
+I (220400) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.01 Vib=2 dVib=-0.4 M=RUN score=0.00 → NORMAL
+I (221400) AI: T=23.0 Ta=24.9 dT=-1.9 dTdt=-0.01 Vib=0 dVib=-0.9 M=RUN score=0.00 → NORMAL

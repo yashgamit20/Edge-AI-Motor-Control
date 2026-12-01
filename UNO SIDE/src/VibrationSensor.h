@@ -6,19 +6,24 @@
 class VibrationSensor
 {
 public:
-    VibrationSensor(uint8_t pin);
+    explicit VibrationSensor(uint8_t pin);
     void begin();
     void update();
+
     unsigned int rate() const { return _rate; }
+    void onEdgeIsr();
 
 private:
-    uint8_t       _pin;
-    unsigned int  _rate;
-    unsigned long _lastSecondStart;
-    unsigned int  _pulseCount;
-    int           _prevState;
+    uint8_t               _pin;
+    unsigned int          _rate;
+    unsigned long         _lastSecondStart;
+    unsigned int          _pollPulseCount;
+    int                   _prevState;
+    volatile unsigned int _isrPulseCount;
+    volatile uint8_t      _isrPrevHigh;
+    volatile unsigned long _lastPulseUs;
 
     static const unsigned long WINDOW_MS = 1000;
 };
 
-#endif
+#endif /* VIBRATION_SENSOR_H */

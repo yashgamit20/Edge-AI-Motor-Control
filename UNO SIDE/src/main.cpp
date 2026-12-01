@@ -1,171 +1,218 @@
 #include <Arduino.h>
+#include <math.h>
 #include "config.h"
 #include "StepperController.h"
 #include "TemperatureSensor.h"
 #include "DhtSensor.h"
 #include "VibrationSensor.h"
 
+extern "C" {
+#include "edgeai_protocol.h"
+#include "edgeai_safety.h"
+}
+
+#if ENABLE_AVR_WATCHDOG && defined(__AVR__)
+#include <avr/wdt.h>
+#endif
+
 StepperController stepper(STEPPER_IN1, STEPPER_IN2, STEPPER_IN3, STEPPER_IN4);
 TemperatureSensor lm35(LM35_PIN);
 DhtSensor         dht(DHT_PIN, DHT_TYPE);
 VibrationSensor   vib(VIB_PIN);
 
-unsigned long lastSendTime = 0;
-const unsigned long SEND_INTERVAL_MS = 1000;
+static edgeai_safety_ctx_t   g_safety;
+static edgeai_line_rx_t      g_rx;
+static edgeai_seq_tracker_t  g_cmd_seq;
 
-char    rxBuf[32];
-uint8_t rxLen = 0;
+static unsigned long g_lastSendMs      = 0;
+static unsigned long g_lastSafetyMs    = 0;
+static unsigned long g_lastRampMs      = 0;
+static unsigned long g_lastRemoteCmdMs = 0;
 
-enum ForcedMode { FORCED_NONE, FORCED_SLOW, FORCED_STOP };
-ForcedMode forcedMode = FORCED_NONE;
+static uint16_t g_txSeq         = 0;
+static bool     g_hasRemoteCmd  = false;
+static uint8_t  g_remoteCmd     = EDGEAI_CMD_NORMAL;
+static uint16_t g_remoteFaults  = EDGEAI_FAULT_NONE;
+static uint16_t g_rxCrcErrors   = 0;
 
-uint32_t _currentInterval = 3000;
-uint32_t _targetInterval  = 3000;
-unsigned long _lastRampTick = 0;
-const uint32_t RAMP_STEP_US = 200;
-const unsigned long RAMP_PERIOD_MS = 40;
+static uint32_t g_currentInterval = EDGEAI_STEP_SLOW_US;
+static uint32_t g_targetInterval  = EDGEAI_STEP_SLOW_US;
 
-void handleUartRx();
-void processCommand(const char *cmd);
-float computeRisk(float t_motor, float t_amb, unsigned int vibRate);
-void updateRamp();
+static void handleUartRx(unsigned long nowMs);
+static void applyMotorControl();
+static void updateRamp(unsigned long nowMs);
+static void sendTelemetry();
 
 void setup()
 {
+#if ENABLE_AVR_WATCHDOG && defined(__AVR__)
+    wdt_disable();
+#endif
+
     Serial.begin(SERIAL_BAUD);
 
     stepper.begin();
-    stepper.setStepInterval(STEPPER_SPEED_US);
     lm35.begin();
     dht.begin();
     vib.begin();
 
-    stepper.setRunning(true);
+    unsigned long now = millis();
+    edgeai_line_rx_init(&g_rx);
+    edgeai_seq_tracker_init(&g_cmd_seq);
+    edgeai_safety_init(&g_safety, (uint32_t)now);
 
-    Serial.println(F("# UNO Ready — SW-520D + Fast Motor"));
+    g_lastSendMs   = now;
+    g_lastSafetyMs = now;
+    g_lastRampMs   = now;
+
+#if ENABLE_AVR_WATCHDOG && defined(__AVR__)
+    wdt_enable(WDTO_4S);
+#endif
+
+#if UNO_VERBOSE_DEBUG
+    Serial.println(F("# UNO Ready (V2 CRC-8 + Safety FSM + Timer1 + PCINT)"));
+#endif
 }
 
 void loop()
 {
+#if ENABLE_AVR_WATCHDOG && defined(__AVR__)
+    wdt_reset();
+#endif
+
+    unsigned long now = millis();
+
     stepper.update();
     lm35.update();
     dht.update();
     vib.update();
 
-    handleUartRx();
+    handleUartRx(now);
 
 #if ADAPTIVE_CONTROL
-    float risk = computeRisk(lm35.celsius(), dht.temperatureC(), vib.rate());
+    if (now - g_lastSafetyMs >= SAFETY_EVAL_PERIOD_MS) {
+        g_lastSafetyMs = now;
 
-    if (forcedMode == FORCED_STOP) {
-        stepper.stop();
-        _currentInterval = STEPPER_SPEED_US;
-        _targetInterval = STEPPER_SPEED_US;
-    } else if (forcedMode == FORCED_SLOW) {
-        stepper.setRunning(true);
-        _targetInterval = 10000;
-    } else {
-        if (risk > 0.85f) {
-            stepper.stop();
-            _currentInterval = STEPPER_SPEED_US;
-            _targetInterval = STEPPER_SPEED_US;
-        } else if (risk > 0.6f) {
-            stepper.setRunning(true);
-            _targetInterval = 10000;
-        } else if (risk > 0.3f) {
-            stepper.setRunning(true);
-            _targetInterval = 5000;
-        } else {
-            stepper.setRunning(true);
-            _targetInterval = STEPPER_SPEED_US;
-        }
+        edgeai_safety_input_t sin;
+        sin.now_ms            = (uint32_t)now;
+        sin.t_motor_c         = lm35.celsius();
+        sin.t_amb_c           = dht.temperatureC();
+        sin.vib_hz            = (uint16_t)vib.rate();
+        sin.lm35_valid        = lm35.isValid();
+        sin.dht_valid         = dht.isValid();
+        sin.dht_age_ms        = (uint32_t)dht.ageMs(now);
+        sin.has_remote_cmd    = g_hasRemoteCmd;
+        sin.remote_cmd        = g_remoteCmd;
+        sin.remote_cmd_age_ms = g_hasRemoteCmd ? (uint32_t)(now - g_lastRemoteCmdMs) : 0UL;
+        sin.remote_fault_mask = (g_rxCrcErrors > 0U)
+                                ? (uint16_t)(g_remoteFaults | EDGEAI_FAULT_CRC_ERR)
+                                : g_remoteFaults;
+
+        edgeai_safety_step(&g_safety, &sin);
+        applyMotorControl();
     }
 #endif
 
-    updateRamp();
+    updateRamp(now);
 
-    unsigned long now = millis();
-    if (now - lastSendTime >= SEND_INTERVAL_MS)
-    {
-        lastSendTime = now;
-
-        const char *motorStr = stepper.isRunning() ? "RUNNING" : "STOPPED";
-
-        Serial.print(F("DATA,"));
-        Serial.print(lm35.celsius(), 2);       Serial.print(',');
-        Serial.print(dht.temperatureC(), 2);   Serial.print(',');
-        Serial.print(dht.humidity(), 2);       Serial.print(',');
-        Serial.print(vib.rate());              Serial.print(',');
-        Serial.println(motorStr);
+    if (now - g_lastSendMs >= EDGEAI_TELEMETRY_PERIOD_MS) {
+        g_lastSendMs = now;
+        sendTelemetry();
     }
 }
 
-float computeRisk(float t_motor, float t_amb, unsigned int vibRate)
+static void handleUartRx(unsigned long nowMs)
 {
-    float dT = t_motor - t_amb;
-    float tempRisk = (dT - 5.0f) / 30.0f;
-    if (tempRisk < 0) tempRisk = 0;
-    if (tempRisk > 1) tempRisk = 1;
+    char line[EDGEAI_MAX_LINE_LEN];
+    while (Serial.available() > 0) {
+        char ch = (char)Serial.read();
+        if (!edgeai_line_rx_push(&g_rx, ch, line, sizeof(line))) {
+            continue;
+        }
+        /* Ignore optional debug comments */
+        if (line[0] == '#') {
+            continue;
+        }
 
-    float vibRisk = ((float)vibRate - 20.0f) / 200.0f;
-    if (vibRisk < 0) vibRisk = 0;
-    if (vibRisk > 1) vibRisk = 1;
+        edgeai_command_t cmd;
+        edgeai_parse_status_t st = edgeai_parse_command(line, &cmd);
+        if (st != EDGEAI_PARSE_OK) {
+            if (st == EDGEAI_PARSE_ERR_CRC_MISMATCH) {
+                g_rxCrcErrors++;
+            }
+            continue;
+        }
 
-    return 0.6f * tempRisk + 0.4f * vibRisk;
-}
+        edgeai_seq_status_t seq_st = edgeai_seq_check(&g_cmd_seq, cmd.seq);
+        if (seq_st == EDGEAI_SEQ_DUPLICATE) {
+            continue;
+        }
 
-void handleUartRx()
-{
-    while (Serial.available()) {
-        char c = (char)Serial.read();
-        if (c == '\n') {
-            rxBuf[rxLen] = '\0';
-            if (rxLen > 0) processCommand(rxBuf);
-            rxLen = 0;
-        } else if (c != '\r') {
-            if (rxLen < sizeof(rxBuf) - 1) rxBuf[rxLen++] = c;
-            else rxLen = 0;
+        g_hasRemoteCmd    = true;
+        g_lastRemoteCmdMs = nowMs;
+        g_remoteFaults    = cmd.fault_mask;
+        g_rxCrcErrors     = 0U;
+
+        if (cmd.cmd != EDGEAI_CMD_HEARTBEAT) {
+            g_remoteCmd = cmd.cmd;
         }
     }
 }
 
-void processCommand(const char *cmd)
+static void applyMotorControl()
 {
-    if (strncmp(cmd, "CMD,", 4) != 0) return;
-    const char *arg = cmd + 4;
-
-    if (strcmp(arg, "NORMAL") == 0) {
-        forcedMode = FORCED_NONE;
-        Serial.println(F("# CMD: NORMAL"));
-    } else if (strcmp(arg, "SLOW") == 0) {
-        forcedMode = FORCED_SLOW;
-        Serial.println(F("# CMD: SLOW"));
-    } else if (strcmp(arg, "STOP") == 0) {
-        forcedMode = FORCED_STOP;
-        Serial.println(F("# CMD: STOP"));
+    if (!g_safety.motor_enabled) {
+        stepper.stop();
+        /* Soft-start baseline: next start always ramps smoothly from slowest speed */
+        g_currentInterval = EDGEAI_STEP_SLOW_US;
+        g_targetInterval  = EDGEAI_STEP_SLOW_US;
+        stepper.setStepInterval(g_currentInterval);
+    } else {
+        g_targetInterval = g_safety.target_step_interval_us;
+        if (!stepper.isRunning()) {
+            g_currentInterval = EDGEAI_STEP_SLOW_US;
+            stepper.setStepInterval(g_currentInterval);
+            stepper.start();
+        }
     }
 }
 
-void updateRamp()
+static void updateRamp(unsigned long nowMs)
 {
-    unsigned long now = millis();
-    if (now - _lastRampTick >= RAMP_PERIOD_MS) {
-        _lastRampTick = now;
-        
-        if (_currentInterval < _targetInterval) {
-            if (_targetInterval - _currentInterval < RAMP_STEP_US) {
-                _currentInterval = _targetInterval;
-            } else {
-                _currentInterval += RAMP_STEP_US;
-            }
-        } else if (_currentInterval > _targetInterval) {
-            if (_currentInterval - _targetInterval < RAMP_STEP_US) {
-                _currentInterval = _targetInterval;
-            } else {
-                _currentInterval -= RAMP_STEP_US;
-            }
-        }
-        
-        stepper.setStepInterval(_currentInterval);
+    if (!stepper.isRunning()) {
+        return;
+    }
+    if (nowMs - g_lastRampMs < RAMP_PERIOD_MS) {
+        return;
+    }
+    g_lastRampMs = nowMs;
+
+    if (g_currentInterval < g_targetInterval) {
+        uint32_t diff = g_targetInterval - g_currentInterval;
+        g_currentInterval = (diff < RAMP_STEP_US) ? g_targetInterval : (g_currentInterval + RAMP_STEP_US);
+    } else if (g_currentInterval > g_targetInterval) {
+        uint32_t diff = g_currentInterval - g_targetInterval;
+        g_currentInterval = (diff < RAMP_STEP_US) ? g_targetInterval : (g_currentInterval - RAMP_STEP_US);
+    }
+
+    stepper.setStepInterval(g_currentInterval);
+}
+
+static void sendTelemetry()
+{
+    edgeai_telemetry_t tel;
+    tel.seq           = g_txSeq++;
+    tel.t_motor_x100  = lm35.isValid() ? (int32_t)lroundf(lm35.celsius() * 100.0f) : -4000L;
+    tel.t_amb_x100    = dht.isValid()  ? (int32_t)lroundf(dht.temperatureC() * 100.0f) : -4000L;
+    tel.hum_x100      = dht.isValid()  ? (int32_t)lroundf(dht.humidity() * 100.0f) : 0L;
+    tel.vib_hz        = (uint16_t)vib.rate();
+    tel.motor_running = stepper.isRunning() ? EDGEAI_MOTOR_RUNNING : EDGEAI_MOTOR_STOPPED;
+    tel.safety_state  = (uint8_t)g_safety.state;
+    tel.fault_mask    = g_safety.active_faults;
+
+    char frame[EDGEAI_MAX_LINE_LEN];
+    int n = edgeai_encode_telemetry(frame, sizeof(frame), &tel);
+    if (n > 0) {
+        Serial.write((const uint8_t *)frame, (size_t)n);
     }
 }

@@ -1,0 +1,9 @@
+{
+  "name": "edgeai_protocol",
+  "version": "2.0.0",
+  "description": "Shared CRC-8 UART framing, telemetry/command parser, and fail-safe state machine for UNO and ESP32",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src"
+  }
+}
